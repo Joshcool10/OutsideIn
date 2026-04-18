@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-50 text-ink-900 antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+}
+
+.dark body {
+  @apply bg-ink-950 text-ink-50;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-ink-200/70 bg-white/80 backdrop-blur-sm shadow-soft;
+  }
+
+  .dark .card {
+    @apply border-ink-800/60 bg-ink-900/60;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2
+           focus-visible:ring-offset-white disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-soft;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-ink-900 border border-ink-200 hover:bg-ink-50;
+  }
+
+  .dark .btn-secondary {
+    @apply bg-ink-900 text-ink-50 border-ink-700 hover:bg-ink-800;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-ink-100;
+  }
+
+  .dark .btn-ghost {
+    @apply text-ink-200 hover:bg-ink-800/60;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-3 py-2 text-sm text-ink-900
+           shadow-sm placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-brand-500 focus-visible:border-brand-500;
+  }
+
+  .dark .input,
+  .dark .select,
+  .dark .textarea {
+    @apply bg-ink-900 border-ink-700 text-ink-50 placeholder:text-ink-500;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-ink-500;
+  }
+
+  .section-title {
+    @apply text-xs font-semibold uppercase tracking-[0.12em] text-ink-500;
+  }
+
+  .tier-Splusplus { @apply bg-gradient-to-r from-fuchsia-500 via-rose-500 to-amber-400 text-white ring-2 ring-amber-300; }
+  .tier-Splus { @apply bg-gradient-to-r from-rose-500 to-amber-400 text-white; }
+  .tier-S { @apply bg-gradient-to-r from-amber-400 to-rose-500 text-white; }
+  .tier-A { @apply bg-gradient-to-r from-brand-500 to-accent-500 text-white; }
+  .tier-B { @apply bg-brand-100 text-brand-800; }
+  .tier-C { @apply bg-ink-200 text-ink-700; }
+  .tier-D { @apply bg-ink-100 text-ink-500; }
+
+  .status-open { @apply bg-emerald-100 text-emerald-800; }
+  .status-closing_soon { @apply bg-amber-100 text-amber-800; }
+  .status-rolling { @apply bg-sky-100 text-sky-800; }
+  .status-waitlist { @apply bg-violet-100 text-violet-800; }
+  .status-closed { @apply bg-rose-100 text-rose-800; }
+  .status-unknown { @apply bg-ink-200 text-ink-700; }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible focus on keyboard navigation */
+:focus-visible {
+  outline: 2px solid theme(colors.brand.500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
